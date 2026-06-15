@@ -154,3 +154,8 @@ go.work
 
 # Postman tests reports
 tests/postman/reports/
+
+# .NET
+/**/bin/
+/**/obj/
+/**/.vs/

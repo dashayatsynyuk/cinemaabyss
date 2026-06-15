@@ -1,0 +1,90 @@
+@startuml
+title Cinema Abyss Container Diagram
+
+top to bottom direction
+
+!include <C4/C4_Component>
+
+Person(client, "Client", "Клиент")
+
+
+Container(WebApp, "Web Application", "React", "Веб-приложение кинотеатра")
+Container(MobileApp, "Mobile Application", "React", "Мобильное приложение кинотеатра")
+Container(TvApp, "TV Application", "React", "Приложение кинотеатра для смарт ТВ")
+
+
+Container(WebBFF, "Frontend API for Web", "GO", "https")
+Container(MobileBFF, "Frontend API for Mobile", "GO", "https")
+Container(TvBFF, "Frontent API for TV", "GO", "https")
+
+Container(Proxy, "Proxy", "Nginx", "Маршрутизация запросов")
+
+
+Container_Boundary(UsersSystem, "Users System"){
+  Container(UserApi, "User API", "GO", "API для управления пользователями")
+  ContainerDb(UserDb, "User DB", "PostgreSQL", "DB для хранения данных о пользователе")
+  Rel(UserApi, UserDb, "Чтение\Запись данных", "SQL")
+}
+
+Container_Boundary(PaymentSystem, "Payment System"){
+  Container(PaymentApi, "Payment API", "GO", "API для управления платежами")
+  ContainerDb(PaymentDb, "Payment DB", "PostgreSQL", "DB для хранения данных о платежах")
+  Rel(PaymentApi, PaymentDb, "Чтение\Запись данных","SQL")
+}
+
+Container_Boundary(SubscriptionSystem, "Subscription System"){
+  Container(SubscriptionApi, "Subscription", "GO", "API для управления подписками")
+  ContainerDb(SubscriptionDb, "Subscription DB", "PostgreSQL", "DB для хранения информации о подписках")
+  Rel(SubscriptionApi, SubscriptionDb, "Чтение\Запись данных","SQL")
+}
+
+Container_Boundary(MoviesSystem, "Movies System"){
+  Container(MovieApi, "Movies", "GO", "API для управления данными о фильмах")
+  ContainerDb(MovieDb, "Movies DB", "PostgreSQL", "DB для хранения информации о фильмах")
+  Rel(MovieApi, MovieDb, "Чтение\Запись данных","SQL")
+}
+
+
+System_Ext(Storage, "S3 Storage", "Хранилище для объемных файлов")
+Rel(MovieApi, Storage, "Чтение данных")
+
+System_Ext(ExternalCinema, "Online Cinemas", "Онлайн кинотеатры")
+System_Ext(ExternalPaymentSystem, "Payment System", "Платежная система")
+System_Ext(RecomendationSystem, "Recomendation System", "Рекомендательная система")
+ContainerQueue(messageQueue, "Message Queue", "AMQP", "Брокер сообщений для взаимодействия между внешней системой рекомендаций и API")
+
+Rel(client, WebApp, "Использует приложение кинотеатра", "https")
+Rel(client, TvApp, "Использует приложение кинотеатра", "https")
+Rel(client, MobileApp, "Использует приложение кинотеатра", "https")
+
+Rel(WebApp, Proxy, "", "https")
+Rel(TvApp, Proxy, "", "https")
+Rel(MobileApp, Proxy, "", "https")
+
+Rel(Proxy, WebBFF, "", "https")
+Rel(Proxy, MobileBFF, "", "https")
+Rel(Proxy, TvBFF, "", "https")
+
+
+Rel(WebBFF, UserApi, "", "https")
+Rel(WebBFF, PaymentApi, "", "https")
+Rel(WebBFF, SubscriptionApi, "", "https")
+Rel(WebBFF, MovieApi, "", "https")
+
+Rel(MobileBFF, UserApi, "", "https")
+Rel(MobileBFF, PaymentApi, "", "https")
+Rel(MobileBFF, SubscriptionApi, "", "https")
+Rel(MobileBFF, MovieApi, "", "https")
+
+Rel(TvBFF, UserApi, "", "https")
+Rel(TvBFF, PaymentApi, "", "https")
+Rel(TvBFF, SubscriptionApi, "", "https")
+Rel(TvBFF, MovieApi, "", "https")
+
+
+Rel(MovieApi, ExternalCinema, "Интеграция с онлайн кинотеатрами", "https")
+Rel(PaymentApi, ExternalPaymentSystem, "Интеграция с платежной системой", "https")
+
+Rel(RecomendationSystem, messageQueue, "", "AMQP")
+Rel(MovieApi, messageQueue, "", "AMQP")
+@enduml
