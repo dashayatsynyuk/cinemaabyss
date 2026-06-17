@@ -5,7 +5,7 @@
 1. Спроектируйте to be архитектуру КиноБездны, разделив всю систему на отдельные домены и организовав интеграционное взаимодействие и единую точку вызова сервисов.
 Результат представьте в виде контейнерной диаграммы в нотации С4.
 Добавьте ссылку на файл в этот шаблон
-[ссылка на файл](ссылка)
+![Контейнеры cinemaabyss](./images/WarmHouseContainerToBe.png)
 
 # Задание 2
 
@@ -58,8 +58,11 @@
 
 Необходимые тесты для проверки этого API вызываются при запуске npm run test:local из папки tests/postman 
 Приложите скриншот тестов и скриншот состояния топиков Kafka из UI http://localhost:8090 
+
+#### Тесты  
 ![tests](./images/tests.png)  
 
+#### Состояние kafka  
 ![kafka](./images/kafkaTopics.png)
 
 # Задание 3
@@ -273,12 +276,16 @@ cat .docker/config.json | base64
    npm run test:kubernetes
   ```
   Часть тестов с health-чек упадет, но создание событий отработает.
-  Откройте логи event-service и сделайте скриншот обработки событий
+  Откройте логи event-service и сделайте скриншот обработки событий 
 
 #### Шаг 3
 Добавьте сюда скриншота вывода при вызове https://cinemaabyss.example.com/api/movies и  скриншот вывода event-service после вызова тестов.
 
+##### Вызов /api/movies  
+![call api/movies](./images/movies-output.png)
 
+##### Логи events-service  
+![Обработка событий](./images/events-log.png)
 # Задание 4
 Для простоты дальнейшего обновления и развертывания вам как архитектуру необходимо так же реализовать helm-чарты для прокси-сервиса и проверить работу 
 
@@ -352,6 +359,12 @@ minikube tunnel
 Потом вызовите 
 https://cinemaabyss.example.com/api/movies
 и приложите скриншот развертывания helm и вывода https://cinemaabyss.example.com/api/movies
+
+##### Вызов /api/movies  
+![call api/movies](./images/helm-output.png)
+
+##### Deploy helm  
+![Обработка событий](./images/helmDeployment.png)
 
 ## Удаляем все
 

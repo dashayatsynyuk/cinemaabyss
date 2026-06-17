@@ -9,13 +9,20 @@ Person(client, "Client", "Клиент")
 
 
 Container(WebApp, "Web Application", "React", "Веб-приложение кинотеатра")
-Container(MobileApp, "Mobile Application", "React", "Мобильное приложение кинотеатра")
+Container(MobileApp, "Mobile Application", "Flutter", "Мобильное приложение кинотеатра")
 Container(TvApp, "TV Application", "React", "Приложение кинотеатра для смарт ТВ")
 
+
+System_Ext(CDN, "CDN", "Кеш статики/загрузка видео")
+Rel(WebApp, CDN, "Запрашивает статические ресурсы/загрузка видео", "https")
+Rel(MobileApp, CDN, "Запрашивает статические ресурсы/загрузка видео", "https")
+Rel(TvApp, CDN, "Запрашивает статические ресурсы/загрузка видео", "https")
 
 Container(WebBFF, "Frontend API for Web", "GO", "https")
 Container(MobileBFF, "Frontend API for Mobile", "GO", "https")
 Container(TvBFF, "Frontent API for TV", "GO", "https")
+
+Container(Cache, "Cache", "Распределенный кеш","Redis")
 
 Container(Proxy, "Proxy", "Nginx", "Маршрутизация запросов")
 
@@ -57,34 +64,41 @@ Rel(client, WebApp, "Использует приложение кинотеат�
 Rel(client, TvApp, "Использует приложение кинотеатра", "https")
 Rel(client, MobileApp, "Использует приложение кинотеатра", "https")
 
-Rel(WebApp, Proxy, "", "https")
-Rel(TvApp, Proxy, "", "https")
-Rel(MobileApp, Proxy, "", "https")
+Rel(WebApp, Proxy, "Запрос данных из кинотеатра", "https")
+Rel(TvApp, Proxy, "Запрос данных из кинотеатра", "https")
+Rel(MobileApp, Proxy, "Запрос данных из кинотеатра", "https")
 
-Rel(Proxy, WebBFF, "", "https")
-Rel(Proxy, MobileBFF, "", "https")
-Rel(Proxy, TvBFF, "", "https")
+Rel(Proxy, WebBFF, "Запрос данных из кинотеатра", "https")
+Rel(Proxy, MobileBFF, "Запрос данных из кинотеатра", "https")
+Rel(Proxy, TvBFF, "Запрос данных из кинотеатра", "https")
 
 
-Rel(WebBFF, UserApi, "", "https")
-Rel(WebBFF, PaymentApi, "", "https")
-Rel(WebBFF, SubscriptionApi, "", "https")
-Rel(WebBFF, MovieApi, "", "https")
+Rel(WebBFF, Cache, "Get/Set", "redis")
+Rel(MobileBFF, Cache, "Get/Set", "redis")
+Rel(TvBFF, Cache, "Get/Set", "redis")
 
-Rel(MobileBFF, UserApi, "", "https")
-Rel(MobileBFF, PaymentApi, "", "https")
-Rel(MobileBFF, SubscriptionApi, "", "https")
-Rel(MobileBFF, MovieApi, "", "https")
+Rel(WebBFF, UserApi, "Управление профилем(web)", "https")
+Rel(WebBFF, PaymentApi, "Управление платежами(web)", "https")
+Rel(WebBFF, SubscriptionApi, "Управление подписками(web)", "https")
+Rel(WebBFF, MovieApi, "Получение данных о фильмах(web)", "https")
 
-Rel(TvBFF, UserApi, "", "https")
-Rel(TvBFF, PaymentApi, "", "https")
-Rel(TvBFF, SubscriptionApi, "", "https")
-Rel(TvBFF, MovieApi, "", "https")
+Rel(MobileBFF, UserApi, "Управление профилем(mobile)", "https")
+Rel(MobileBFF, PaymentApi, "Управление платежами(mobile)", "https")
+Rel(MobileBFF, SubscriptionApi, "Управление подписками(mobile)", "https")
+Rel(MobileBFF, MovieApi, "Получение данных о фильмах(mobile)", "https")
+
+Rel(TvBFF, UserApi, "Управление профилем(tv)", "https")
+Rel(TvBFF, PaymentApi, "Управление платежами(tv)", "https")
+Rel(TvBFF, SubscriptionApi, "Управление подписками(tv)", "https")
+Rel(TvBFF, MovieApi, "Получение данных о фильмах(tv)", "https")
 
 
 Rel(MovieApi, ExternalCinema, "Интеграция с онлайн кинотеатрами", "https")
 Rel(PaymentApi, ExternalPaymentSystem, "Интеграция с платежной системой", "https")
 
-Rel(RecomendationSystem, messageQueue, "", "AMQP")
-Rel(MovieApi, messageQueue, "", "AMQP")
+Rel(RecomendationSystem, messageQueue, "Получение рекомендаций из сторонней системы", "AMQP")
+Rel(MovieApi, messageQueue, "Чтение рекомендаций для пользователя", "AMQP")
+
+
+Rel(Storage, CDN, "Загрузка видео", "https")
 @enduml
